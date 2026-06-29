@@ -42,7 +42,7 @@ def build_normalise_pipeline(
         epub_check=None,
     )
     setter = _attr_setter(pipeline)
-    setter.run = partial(Pipeline.run, pipeline, run_until='normalise')
+    setter.run = partial(Pipeline.run, pipeline, run_to='normalise')
     return pipeline
 
 
