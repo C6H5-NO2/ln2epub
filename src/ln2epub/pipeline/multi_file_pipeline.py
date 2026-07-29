@@ -19,7 +19,6 @@ class Pipeline:
     prebuild_stage: PrebuildStage
     epub_check: EpubCheck
 
-    # todo
     def run(
         self,
         *,
@@ -27,4 +26,11 @@ class Pipeline:
         workspace_directory: str,
         run_to: Literal['workspace', 'normalise', 'segment', 'relink', 'prebuild', 'epub'] = 'epub'
     ) -> str:
+        workspace_directory = self.workspace_stage.run(
+            workspace_directory=workspace_directory,
+        )
+        if run_to == 'workspace':
+            return workspace_directory
+
+        # todo
         raise NotImplementedError()
