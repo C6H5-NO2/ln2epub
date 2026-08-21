@@ -2,23 +2,22 @@ from io import Reader, Writer
 from typing import Final, LiteralString
 
 from lxml.builder import ElementMaker as _ElementMaker
-from lxml.html import (
-    XHTMLParser,
-    html_to_xhtml as _html_to_xhtml,
-    xhtml_parser as _lxml_xhtml_parser,
-    xhtml_to_html as _xhtml_to_html,
-)
+from lxml.html import XHTMLParser
+from lxml.html import html_to_xhtml as _html_to_xhtml
+from lxml.html import xhtml_parser as _lxml_xhtml_parser
+from lxml.html import xhtml_to_html as _xhtml_to_html
 
 from .html import HtmlElement, _html_parse
-from .xml import ElementMaker, QName, XML_NAMESPACE, _xml_dump
+from .xml import XML_NAMESPACE, ElementMaker, QName, _xml_dump
 
 XHTML_NAMESPACE: Final[LiteralString] = 'http://www.w3.org/1999/xhtml'
 
 
 def xhtml_element_maker(
     *,
-    nsmap: dict[str, str] = None,
+    nsmap: dict[str, str] | None = None,
 ) -> ElementMaker[HtmlElement]:
+    # fmt: off
     em = _ElementMaker(
         namespace=XHTML_NAMESPACE,
         nsmap=(nsmap if nsmap else {}) | {
@@ -27,7 +26,8 @@ def xhtml_element_maker(
         },
         makeelement=_lxml_xhtml_parser.makeelement,
     )
-    return em
+    # fmt: on
+    return em  # type: ignore
 
 
 def xhtml_parse(fp: str | Reader[bytes], /) -> HtmlElement:

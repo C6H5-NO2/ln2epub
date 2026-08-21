@@ -1,1 +1,3 @@
-type frozendict[_KT, _VT] = dict[_KT, _VT]
+from collections.abc import Mapping
+
+type frozendict[KT, VT] = Mapping[KT, VT]

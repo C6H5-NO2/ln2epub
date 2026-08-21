@@ -63,7 +63,7 @@ def relative_url(
 
         case _:
             raise ValueError(mode)
-    path = contained_url(path, root=root, strict=False)
+    path: str | None = contained_url(path, root=root, strict=False)
     start_dir = os.path.dirname(os.path.abspath(start))
     start_dir = contained_url(start_dir, root=root, strict=False)
     if path and start_dir:

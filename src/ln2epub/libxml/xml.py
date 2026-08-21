@@ -2,13 +2,9 @@ from io import Writer
 from typing import Final, Literal, LiteralString, Protocol
 
 from lxml.builder import ElementMaker as _ElementMaker
-from lxml.etree import (
-    Element as makeelement,
-    ElementTree,
-    QName as _QName,
-    _Element,
-    _ElementTree,
-)
+from lxml.etree import Element as makeelement
+from lxml.etree import ElementTree, _Element, _ElementTree
+from lxml.etree import QName as _QName
 
 XML_NAMESPACE: Final[LiteralString] = 'http://www.w3.org/XML/1998/namespace'
 XMLNS_NAMESPACE: Final[LiteralString] = 'http://www.w3.org/2000/xmlns/'
@@ -19,22 +15,19 @@ type Element = _Element
 
 
 class _ElementMakerCaller[E: Element = Element](Protocol):
-    def __call__(self, *children: str | Element, **attrib: str) -> E:
-        ...
+    def __call__(self, *children: str | Element, **attrib: str) -> E: ...
 
 
 class ElementMaker[E: Element = Element](Protocol):
-    def __call__(self, tag: str | QName, *children: str | Element, **attrib: str) -> E:
-        ...
+    def __call__(self, tag: str | QName, *children: str | Element, **attrib: str) -> E: ...
 
-    def __getattr__(self, tag: str) -> _ElementMakerCaller[E]:
-        ...
+    def __getattr__(self, tag: str) -> _ElementMakerCaller[E]: ...
 
 
 def xml_element_maker(
     *,
-    namespace: str = None,
-    nsmap: dict[str | None, str] = None,
+    namespace: str | None = None,
+    nsmap: dict[str | None, str] | None = None,
 ) -> ElementMaker[Element]:
     # em = lxml.builder.E
     em = _ElementMaker(

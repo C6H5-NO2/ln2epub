@@ -15,11 +15,11 @@ def _hash_file_formatted(file: Path, *, cwd: Path) -> str:
     return f'{digest} *{path}'
 
 
-def hash_directory(path: str, *, cwd: str = None) -> list[str]:
-    path = Path(path).resolve()
+def hash_directory(path: str, *, cwd: str | None = None) -> list[str]:
+    path: Path = Path(path).resolve()
     if not path.is_dir():
         raise NotADirectoryError(path)
-    cwd = Path(cwd).resolve() if cwd else path
+    cwd: Path = Path(cwd).resolve() if cwd else path
     files = [file for file in path.rglob('*') if file.is_file()]
     files.sort(key=lambda file: file.relative_to(cwd).as_posix())
     with ThreadPoolExecutor() as executor:

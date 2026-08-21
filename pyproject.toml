@@ -13,6 +13,7 @@ dependencies = [
 description = "Create EPUB from HTML"
 dynamic = [ "version" ]
 license = "MIT"
+license-files = [ "LICENSE" ]
 name = "ln2epub"
 readme = "README.md"
 requires-python = ">= 3.14"
@@ -24,3 +25,27 @@ dev = [
 
 [project.urls]
 repository = "https://github.com/C6H5-NO2/ln2epub.git"
+
+[tool.pyrefly]
+preset = "strict"
+
+[tool.pyrefly.errors]
+bad-argument-type = 'info'
+bad-return = 'info'
+implicit-any-lambda = 'ignore'
+missing-attribute = 'info'
+no-matching-overload = 'info'
+redefinition = 'ignore'
+
+[tool.ruff]
+line-length = 320
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+ignore = [
+  "PLR1704",
+  "PYI042",
+  "SIM103",
+]
