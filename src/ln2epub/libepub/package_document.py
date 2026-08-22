@@ -5,10 +5,9 @@ from os.path import basename
 from typing import Final, Literal, LiteralString
 from uuid import uuid4
 
-from ..libxml.xml import Element, ElementMaker, QName, XML_NAMESPACE, xml_element_maker
-from ..util.dataclass import _attr_setter
+from ..libxml import XML_NAMESPACE, Element, ElementMaker, QName, xml_element_maker
+from ..util import frozenlist
 from ..util.datetime import datetime_iso8601
-from ..util.frozenlist import frozenlist
 from ..version import NAME, VERSION
 
 DC_NAMESPACE: Final[LiteralString] = 'http://purl.org/dc/elements/1.1/'
@@ -38,18 +37,35 @@ def _element_maker():
 @dataclass(eq=False, order=False, frozen=True, match_args=False, kw_only=True)
 class PublicationResourceItemBuilder:
     href: str
-    id: str = None
-    media_type: str = None
-    properties: Literal['cover-image', 'nav', 'scripted'] | str | None = None
-    reading_order: int | None = None
+    id: str
+    media_type: str
+    properties: Literal['cover-image', 'nav', 'scripted'] | str | None
+    reading_order: int | None
 
-    # noinspection PyDataclass
-    def __post_init__(self):
-        setter = _attr_setter(self)
-        if not self.id:
-            setter.id = basename(self.href)
-        if not self.media_type:
-            setter.media_type, _ = guess_file_type(self.href)
+    def __init__(
+        self,
+        *,
+        href: str,
+        id: str | None = None,
+        media_type: str | None = None,
+        properties: Literal['cover-image', 'nav', 'scripted'] | str | None = None,
+        reading_order: int | None = None,
+    ):
+        object.__setattr__(self, 'href', href)
+
+        if not id:
+            id = basename(href)
+        object.__setattr__(self, 'id', id)
+
+        if not media_type:
+            media_type, _ = guess_file_type(href)
+            if not media_type:
+                raise TypeError(href)
+        object.__setattr__(self, 'media_type', media_type)
+
+        object.__setattr__(self, 'properties', properties)
+
+        object.__setattr__(self, 'reading_order', reading_order)
 
     def _build_manifest_item(self) -> Element:
         em = _element_maker()
@@ -71,24 +87,51 @@ class PublicationResourceItemBuilder:
 
 @dataclass(eq=False, order=False, frozen=True, match_args=False, kw_only=True)
 class PackageDocumentBuilder:
-    dc_identifier: str = None
+    dc_identifier: str
     dc_title: str
     dc_language: str
-    dcterms_modified: str = None
-    dc_creator: str | None = None
-    app_generator: str | None = f'{NAME} v{VERSION}'
-    app_generated_by: str | None = None
+    dcterms_modified: str
+    dc_creator: str | None
+    app_generator: str | None
+    app_generated_by: str | None
     items: frozenlist[PublicationResourceItemBuilder]
-    xml_lang: str | None = None
+    xml_lang: str | None
 
-    # noinspection PyDataclass
-    def __post_init__(self):
-        setter = _attr_setter(self)
-        if not self.dc_identifier:
-            setter.dc_identifier = f'urn:uuid:{uuid4()}'
-        if not self.dcterms_modified:
-            setter.dcterms_modified = datetime_iso8601()
-        setter.items = sorted(self.items, key=lambda it: it.href)
+    def __init__(
+        self,
+        *,
+        dc_identifier: str | None = None,
+        dc_title: str,
+        dc_language: str,
+        dcterms_modified: str | None = None,
+        dc_creator: str | None = None,
+        app_generator: str | None = f'{NAME}-v{VERSION}',
+        app_generated_by: str | None = None,
+        items: frozenlist[PublicationResourceItemBuilder],
+        xml_lang: str | None = None,
+    ):
+        if not dc_identifier:
+            dc_identifier = f'urn:uuid:{uuid4()}'
+        object.__setattr__(self, 'dc_identifier', dc_identifier)
+
+        object.__setattr__(self, 'dc_title', dc_title)
+
+        object.__setattr__(self, 'dc_language', dc_language)
+
+        if not dcterms_modified:
+            dcterms_modified = datetime_iso8601()
+        object.__setattr__(self, 'dcterms_modified', dcterms_modified)
+
+        object.__setattr__(self, 'dc_creator', dc_creator)
+
+        object.__setattr__(self, 'app_generator', app_generator)
+
+        object.__setattr__(self, 'app_generated_by', app_generated_by)
+
+        items = sorted(items, key=lambda it: it.href)
+        object.__setattr__(self, 'items', items)
+
+        object.__setattr__(self, 'xml_lang', xml_lang)
 
     def build(self) -> Element:
         """

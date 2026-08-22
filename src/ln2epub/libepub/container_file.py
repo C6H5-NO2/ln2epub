@@ -2,8 +2,8 @@ from dataclasses import dataclass
 from functools import cache
 from typing import Final, LiteralString
 
+from ..libxml import Element, ElementMaker, xml_element_maker
 from .consts import EPUB, PACKAGE_OPF
-from ..libxml.xml import Element, ElementMaker, xml_element_maker
 
 CONTAINER_NAMESPACE: Final[LiteralString] = 'urn:oasis:names:tc:opendocument:xmlns:container'
 
@@ -37,7 +37,7 @@ class ContainerFileBuilder:
                 em.rootfile(
                     **{
                         'full-path': self.package_document_url,
-                        'media-type': 'application/oebps-package+xml'
+                        'media-type': 'application/oebps-package+xml',
                     },
                 )
             ),

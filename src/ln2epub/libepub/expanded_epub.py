@@ -1,6 +1,11 @@
 import os.path
-from dataclasses import dataclass, replace as dataclass_replace
+from dataclasses import dataclass
+from dataclasses import replace as dataclass_replace
 
+from ..libxml import xhtml_document, xhtml_dump, xml_dump
+from ..util import frozenlist
+from ..util.path import make_ancestors, relative_url, require_contained
+from ..util.sha256sum import hash_directory
 from .consts import EPUB, NAV_XHTML, PACKAGE_OPF, TOC_NCX
 from .container import ContainerBuilder
 from .container_file import ContainerFileBuilder
@@ -8,11 +13,6 @@ from .container_resource import ContainerResourceBuilder
 from .navigation_document import NavigationDocumentBuilder
 from .ncx import NcxBuilder
 from .package_document import PackageDocumentBuilder, PublicationResourceItemBuilder
-from ..libxml.xhtml import xhtml_document, xhtml_dump
-from ..libxml.xml import xml_dump
-from ..util.frozenlist import frozenlist
-from ..util.path import make_ancestors, relative_url, require_contained
-from ..util.sha256sum import hash_directory
 
 
 @dataclass(eq=False, order=False, frozen=True, match_args=False, kw_only=True)

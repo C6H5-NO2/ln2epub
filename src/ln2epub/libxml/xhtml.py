@@ -27,7 +27,7 @@ def xhtml_element_maker(
         makeelement=_lxml_xhtml_parser.makeelement,
     )
     # fmt: on
-    return em  # type: ignore
+    return em
 
 
 def xhtml_parse(fp: str | Reader[bytes], /) -> HtmlElement:

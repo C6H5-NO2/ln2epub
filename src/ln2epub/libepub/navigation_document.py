@@ -1,10 +1,9 @@
 from dataclasses import dataclass
 from functools import cache
 
+from ..libxml import HtmlElement, QName
+from ..util import frozenlist
 from .content_document import EPUB_NAMESPACE, epub_xhtml_element_maker
-from ..libxml.html import HtmlElement
-from ..libxml.xml import QName
-from ..util.frozenlist import frozenlist
 
 
 @cache

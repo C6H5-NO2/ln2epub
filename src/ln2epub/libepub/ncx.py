@@ -3,9 +3,9 @@ from functools import cache
 from os.path import basename
 from typing import Final, LiteralString
 
+from ..libxml import XML_NAMESPACE, Element, ElementMaker, QName, xml_element_maker
+from ..util import frozenlist
 from .navigation_document import NavigationDocumentBuilder, NavigationItemBuilder
-from ..libxml.xml import Element, ElementMaker, QName, XML_NAMESPACE, xml_element_maker
-from ..util.frozenlist import frozenlist
 
 NCX_NAMESPACE: Final[LiteralString] = 'http://www.daisy.org/z3986/2005/ncx/'
 
@@ -15,7 +15,7 @@ def ncx_element_maker() -> ElementMaker[Element]:
         namespace=NCX_NAMESPACE,
         nsmap={
             None: NCX_NAMESPACE,
-        }
+        },
     )
 
 
