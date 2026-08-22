@@ -2,11 +2,10 @@ import json
 import os.path
 from dataclasses import dataclass
 
-from .workspace_stage import WorkspaceStage
-from ..libxml.xhtml import XHTML_NAMESPACE, xhtml_document, xhtml_dump, xhtml_parse
-from ..segmenter.segment_title_provider import SegmentTitleProvider
-from ..segmenter.segmenter import Segmenter, is_valid_segment_id
+from ..libxml import XHTML_NAMESPACE, xhtml_document, xhtml_dump, xhtml_parse
+from ..segmenter import Segmenter, SegmentTitleProvider, is_valid_segment_id
 from ..util.path import is_valid_filename
+from .workspace_stage import WorkspaceStage
 
 
 @dataclass(eq=False, order=False, frozen=True, match_args=False, kw_only=True)
@@ -22,7 +21,7 @@ class SegmentStage:
         normalised_xhtml_path: str,
         segments_directory: str,
     ) -> dict[str, str]:
-        seg_files: dict[str, str] = dict()
+        seg_files: dict[str, str] = {}
         if not self.force and os.path.isdir(segments_directory):
             listed_files = os.listdir(segments_directory)
             for listed_file in listed_files:

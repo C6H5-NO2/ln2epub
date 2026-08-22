@@ -1,16 +1,10 @@
 import os.path
-from dataclasses import dataclass, replace as dataclass_replace
+from dataclasses import dataclass
+from dataclasses import replace as dataclass_replace
 
-from ..libepub.consts import EPUB, NAV_XHTML, PACKAGE_OPF, TEXT
-from ..libepub.container import ContainerBuilder
-from ..libepub.container_file import ContainerFileBuilder
-from ..libepub.container_resource import ContainerResourceBuilder
-from ..libepub.expanded_epub import ExpandedEpubBuilder
-from ..libepub.navigation_document import NavigationDocumentBuilder, NavigationItemBuilder
-from ..libepub.package_document import PackageDocumentBuilder, PublicationResourceItemBuilder
-from ..segmenter.segment_order_provider import SegmentOrderProvider
-from ..segmenter.segment_title_provider import SegmentTitleProvider
-from ..util.frozendict import frozendict
+from ..libepub import EPUB, NAV_XHTML, PACKAGE_OPF, TEXT, ContainerBuilder, ContainerFileBuilder, ContainerResourceBuilder, ExpandedEpubBuilder, NavigationDocumentBuilder, NavigationItemBuilder, PackageDocumentBuilder, PublicationResourceItemBuilder
+from ..segmenter import SegmentOrderProvider, SegmentTitleProvider
+from ..util import frozendict
 from ..util.path import relative_url
 
 
@@ -69,10 +63,7 @@ class PrebuildStage:
         for seg_id, seg_path in segment_result.items():
             dst_url = self._get_seg_url(seg_path)
             href = self._get_href(dst_url, start=self.package_document_url, root=root_directory)
-            prib = PublicationResourceItemBuilder(
-                href=href,
-                reading_order=self.segment_order_provider.get_order(seg_id)
-            )
+            prib = PublicationResourceItemBuilder(href=href, reading_order=self.segment_order_provider.get_order(seg_id))
             pribs.append(prib)
 
         for dst_url, src_path in relink_result.items():
@@ -157,9 +148,7 @@ class PrebuildStage:
         container_resource_builders: list[ContainerResourceBuilder],
     ) -> ExpandedEpubBuilder:
         eeb = ExpandedEpubBuilder(
-            container_builder=ContainerBuilder(
-                root_directory=root_directory
-            ),
+            container_builder=ContainerBuilder(root_directory=root_directory),
             container_file_builder=ContainerFileBuilder(
                 package_document_url=self.package_document_url,
             ),

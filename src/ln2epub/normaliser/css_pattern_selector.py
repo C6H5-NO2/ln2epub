@@ -1,4 +1,4 @@
-from ..libxml.html import HtmlElement
+from ..libxml import HtmlElement
 
 
 class CssPatternSelector:

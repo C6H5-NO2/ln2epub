@@ -1,10 +1,8 @@
 from typing import Final, LiteralString
 
-from .segmenter import is_valid_segment_id
-from ..libxml.html import HtmlElement
-from ..libxml.xhtml import XHTML_NAMESPACE
-from ..libxml.xml import QName
+from ..libxml import XHTML_NAMESPACE, HtmlElement, QName
 from ..version import NAME
+from .segmenter import is_valid_segment_id
 
 _SEGMENT_ID_PREFIX: Final[LiteralString] = NAME + '-'
 
@@ -14,7 +12,7 @@ class IdSegmenter:
         """
         :param div: A normalised <div> containing <section id="ln2epub-id">s.
         """
-        seg_dict: dict[str, HtmlElement] = dict()
+        seg_dict: dict[str, HtmlElement] = {}
         seg_set: set[HtmlElement] = set()
         for el in div.iterdescendants(QName(XHTML_NAMESPACE, 'section'), 'section'):
             el_id = el.get('id')

@@ -1,9 +1,6 @@
+from ..libxml import ElementMaker, HtmlElement, xhtml_element_maker
+from ..util import frozendict, frozenlist
 from .segmenter import is_valid_segment_id
-from ..libxml.html import HtmlElement
-from ..libxml.xhtml import xhtml_element_maker
-from ..libxml.xml import ElementMaker
-from ..util.frozendict import frozendict
-from ..util.frozenlist import frozenlist
 
 
 class LinenoSegmenter:
@@ -16,34 +13,35 @@ class LinenoSegmenter:
         """
         :param div: A normalised <div> with source line number metadata.
         """
-        if div.sourceline is None:
-            raise ValueError('source line unknown')
+        self._assert_lineno(div)
+
+        seg_list_dict: dict[str, list[HtmlElement]] = {}
         el_iter = div.iterchildren()
         el: HtmlElement | None = next(el_iter, None)
-        seg_dict = dict()
         for seg_id, seg_range in self._seg_ranges:
-            while el is not None and el.sourceline < seg_range.start:
+            while el is not None and self._assert_lineno(el) < seg_range.start:
                 el = next(el_iter, None)
             seg_children: list[HtmlElement] = []
-            while el is not None and el.sourceline < seg_range.stop:
+            while el is not None and self._assert_lineno(el) < seg_range.stop:
                 seg_children.append(el)
                 el = next(el_iter, None)
             if len(seg_children):
-                seg_dict[seg_id] = seg_children
+                seg_list_dict[seg_id] = seg_children
             if el is None:
                 break
 
-        for seg_id in seg_dict:
+        seg_dict: dict[str, HtmlElement] = {}
+        for seg_id, seg_children in seg_list_dict.items():
             section = self._em.section()
-            section.extend(seg_dict[seg_id])
+            section.extend(seg_children)
             seg_dict[seg_id] = section
 
         return seg_dict
 
     def _validate_seg_ranges(self, ranges: frozendict[str, range]) -> list[tuple[str, range]]:
-        ranges = list(ranges.items())
+        ranges: list[tuple[str, range]] = list(ranges.items())
         ranges.sort(key=lambda it: it[1].start)
-        prev = ('(-inf, 1)', range(0, 1))
+        prev = ('(-inf, 1)', range(1))
         for seg_id, seg_range in ranges:
             if not is_valid_segment_id(seg_id):
                 raise ValueError(f'invalid segment identifier `{seg_id}`')
@@ -53,3 +51,10 @@ class LinenoSegmenter:
                 raise ValueError(f'overlapping segments `{seg_id}` and `{prev[0]}`')
             prev = (seg_id, seg_range)
         return ranges
+
+    @staticmethod
+    def _assert_lineno(el: HtmlElement, /) -> int:
+        lineno = el.sourceline
+        if lineno is None:
+            raise ValueError(f'source line unknown for <{el.tag}>')
+        return lineno

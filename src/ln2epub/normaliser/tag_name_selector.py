@@ -1,6 +1,4 @@
-from ..libxml.html import HtmlElement
-from ..libxml.xhtml import XHTML_NAMESPACE
-from ..libxml.xml import QName
+from ..libxml import XHTML_NAMESPACE, HtmlElement, QName
 
 
 class TagNameSelector:

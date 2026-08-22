@@ -33,9 +33,11 @@ preset = "strict"
 bad-argument-type = 'info'
 bad-return = 'info'
 implicit-any-lambda = 'ignore'
+implicit-any-parameter = 'ignore'
 missing-attribute = 'info'
 no-matching-overload = 'info'
 redefinition = 'ignore'
+unsupported-operation = 'info'
 
 [tool.ruff]
 line-length = 320
@@ -47,5 +49,7 @@ quote-style = "single"
 ignore = [
   "PLR1704",
   "PYI042",
+  "SIM102",
   "SIM103",
+  "SIM208",
 ]

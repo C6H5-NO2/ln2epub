@@ -1,7 +1,7 @@
 import re
 from typing import Protocol
 
-from ..libxml.html import HtmlElement
+from ..libxml import HtmlElement
 
 
 def is_valid_segment_id(segment_id: str | None) -> bool:

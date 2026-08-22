@@ -1,10 +1,8 @@
 import os.path
 from dataclasses import dataclass
 
-from ..libxml.html import html_parse
-from ..libxml.xhtml import html_to_xhtml, xhtml_document, xhtml_dump, xhtml_parse, xhtml_to_html
-from ..normaliser.normaliser import Normaliser
-from ..normaliser.selector import Selector
+from ..libxml import html_parse, html_to_xhtml, xhtml_document, xhtml_dump, xhtml_parse, xhtml_to_html
+from ..normaliser import Normaliser, Selector
 
 
 @dataclass(eq=False, order=False, frozen=True, match_args=False, kw_only=True)
@@ -26,7 +24,7 @@ class NormaliseStage:
 
         if not os.path.isfile(html_path):
             raise FileNotFoundError(html_path)
-        if html_path.endswith('.html') or html_path.endswith('.htm'):
+        if html_path.endswith(('.html', '.htm')):
             html_el = html_parse(html_path)
         elif html_path.endswith('.xhtml'):
             html_el = xhtml_parse(html_path)

@@ -1,5 +1,5 @@
+from ..util import frozendict
 from .default_segment_id import SegmentId
-from ..util.frozendict import frozendict
 
 
 class DefaultSegmentTitleProvider:

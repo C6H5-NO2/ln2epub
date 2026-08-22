@@ -3,26 +3,21 @@ from dataclasses import dataclass
 from functools import partial
 from typing import Final, Literal, LiteralString
 
+from ..libepub import EpubCheck
+from ..normaliser import Normaliser, Selector
+from ..relinker import Relinker
+from ..segmenter import Segmenter, SegmentOrderProvider, SegmentTitleProvider
 from .normalise_stage import NormaliseStage
 from .prebuild_stage import PrebuildStage
 from .relink_stage import RelinkStage
 from .segment_stage import SegmentStage
 from .workspace_stage import WorkspaceStage
-from ..libepub.epubcheck import EpubCheck
-from ..normaliser.normaliser import Normaliser
-from ..normaliser.selector import Selector
-from ..relinker.relinker import Relinker
-from ..segmenter.segment_order_provider import SegmentOrderProvider
-from ..segmenter.segment_title_provider import SegmentTitleProvider
-from ..segmenter.segmenter import Segmenter
-from ..util.dataclass import _attr_setter
 
 _NORMALISED_XHTML: Final[LiteralString] = 'normalised.xhtml'
 _SEGMENTS_DIR: Final[LiteralString] = 'segments'
 _EXPANDED_EPUB_DIR: Final[LiteralString] = 'release'
 
 
-# noinspection PyDataclass,PyTypeChecker
 def build_normalise_pipeline(
     *,
     lang: str,
@@ -41,8 +36,7 @@ def build_normalise_pipeline(
         prebuild_stage=None,
         epub_check=None,
     )
-    setter = _attr_setter(pipeline)
-    setter.run = partial(Pipeline.run, pipeline, run_to='normalise')
+    object.__setattr__(pipeline, 'run', partial(Pipeline.run, pipeline, run_to='normalise'))
     return pipeline
 
 
@@ -103,7 +97,7 @@ class Pipeline:
         *,
         html_path: str,
         workspace_directory: str,
-        run_to: Literal['workspace', 'normalise', 'segment', 'relink', 'prebuild', 'epub'] = 'epub'
+        run_to: Literal['workspace', 'normalise', 'segment', 'relink', 'prebuild', 'epub'] = 'epub',
     ) -> str:
         workspace_directory = self.workspace_stage.run(
             workspace_directory=workspace_directory,

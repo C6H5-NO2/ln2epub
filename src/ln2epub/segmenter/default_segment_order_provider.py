@@ -1,5 +1,5 @@
+from ..util import frozenlist
 from .default_segment_id import SegmentId
-from ..util.frozenlist import frozenlist
 
 
 class DefaultSegmentOrderProvider:

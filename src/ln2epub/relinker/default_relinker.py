@@ -1,13 +1,15 @@
 from mimetypes import guess_file_type
 from os.path import basename
+from typing import override
 from urllib.parse import unquote, urlsplit
 
-from .abstract_relinker import AbstractRelinker
-from ..libepub.consts import AUDIO, EPUB, FONT, IMAGE, SCRIPT, STYLE, TEXT
+from ..libepub import AUDIO, EPUB, FONT, IMAGE, SCRIPT, STYLE, TEXT
 from ..util.path import relative_url
+from .abstract_relinker import AbstractRelinker
 
 
 class DefaultRelinker(AbstractRelinker):
+    @override
     def _replace_link(self, el, attrib, link, pos):
         link = link.strip('\u0020')
 

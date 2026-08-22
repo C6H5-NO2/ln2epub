@@ -1,14 +1,12 @@
 import re
 from typing import final
 
-from ..libxml.html import HtmlElement, html_element_maker
-from ..libxml.xhtml import XHTML_NAMESPACE
-from ..libxml.xml import ElementMaker, get_text_tail, set_text_tail, unwrap_sole_child
-from ..util.frozenlist import frozenlist
+from ..libxml import XHTML_NAMESPACE, ElementMaker, HtmlElement, get_text_tail, html_element_maker, set_text_tail, unwrap_sole_child
+from ..util import frozenlist
 
 
 class BrArticleNormaliser:
-    def __init__(self, em: ElementMaker[HtmlElement] = None):
+    def __init__(self, em: ElementMaker[HtmlElement] | None = None):
         self._em: ElementMaker[HtmlElement] = em if em is not None else html_element_maker()
 
     def normalise(self, article: HtmlElement) -> HtmlElement:
@@ -41,7 +39,7 @@ class BrArticleNormaliser:
             raise ValueError('element has empty tag')
         if tag[0] == '{':
             if len(tag) > len(XHTML_NAMESPACE) + 2 and tag.startswith(XHTML_NAMESPACE + '}', 1):
-                return tag[len(XHTML_NAMESPACE) + 2:]
+                return tag[len(XHTML_NAMESPACE) + 2 :]
             else:
                 raise ValueError(f'element <{tag}> has namespaced tag')
         return tag
@@ -125,8 +123,8 @@ class BrArticleNormaliser:
         el: HtmlElement,
         target_parent: HtmlElement | None,
         *,
-        tag: str = None,
-        attribs: frozenlist[str] = None,
+        tag: str | None = None,
+        attribs: frozenlist[str] | None = None,
         text: bool = True,
         tail: bool = True,
         children: bool = True,
