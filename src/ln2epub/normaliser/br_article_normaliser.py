@@ -1,7 +1,15 @@
 import re
 from typing import final
 
-from ..libxml import XHTML_NAMESPACE, ElementMaker, HtmlElement, get_text_tail, html_element_maker, set_text_tail, unwrap_sole_child
+from ..libxml import (
+    XHTML_NAMESPACE,
+    ElementMaker,
+    HtmlElement,
+    get_text_tail,
+    html_element_maker,
+    set_text_tail,
+    unwrap_sole_child,
+)
 from ..util import frozenlist
 
 

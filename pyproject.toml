@@ -30,14 +30,14 @@ repository = "https://github.com/C6H5-NO2/ln2epub.git"
 preset = "strict"
 
 [tool.pyrefly.errors]
-bad-argument-type = 'info'
-bad-return = 'info'
-implicit-any-lambda = 'ignore'
-implicit-any-parameter = 'ignore'
-missing-attribute = 'info'
-no-matching-overload = 'info'
-redefinition = 'ignore'
-unsupported-operation = 'info'
+bad-argument-type = "info"
+bad-return = "info"
+implicit-any-lambda = "ignore"
+implicit-any-parameter = "ignore"
+missing-attribute = "info"
+no-matching-overload = "info"
+redefinition = "ignore"
+unsupported-operation = "info"
 
 [tool.ruff]
 line-length = 320

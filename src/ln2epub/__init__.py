@@ -1,4 +1,12 @@
-from . import libepub, libxml, normaliser, pipeline, relinker, segmenter, util
+from . import (
+    libepub,
+    libxml,
+    normaliser,
+    pipeline,
+    relinker,
+    segmenter,
+    util,
+)
 from .version import VERSION
 
 __all__ = (

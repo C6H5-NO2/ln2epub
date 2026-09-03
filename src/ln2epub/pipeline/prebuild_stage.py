@@ -2,7 +2,20 @@ import os.path
 from dataclasses import dataclass
 from dataclasses import replace as dataclass_replace
 
-from ..libepub import EPUB, NAV_XHTML, PACKAGE_OPF, TEXT, ContainerBuilder, ContainerFileBuilder, ContainerResourceBuilder, ExpandedEpubBuilder, NavigationDocumentBuilder, NavigationItemBuilder, PackageDocumentBuilder, PublicationResourceItemBuilder
+from ..libepub import (
+    EPUB,
+    NAV_XHTML,
+    PACKAGE_OPF,
+    TEXT,
+    ContainerBuilder,
+    ContainerFileBuilder,
+    ContainerResourceBuilder,
+    ExpandedEpubBuilder,
+    NavigationDocumentBuilder,
+    NavigationItemBuilder,
+    PackageDocumentBuilder,
+    PublicationResourceItemBuilder,
+)
 from ..segmenter import SegmentOrderProvider, SegmentTitleProvider
 from ..util import frozendict
 from ..util.path import relative_url

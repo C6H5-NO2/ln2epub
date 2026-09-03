@@ -1,7 +1,14 @@
 import os.path
 from dataclasses import dataclass
 
-from ..libxml import html_parse, html_to_xhtml, xhtml_document, xhtml_dump, xhtml_parse, xhtml_to_html
+from ..libxml import (
+    html_parse,
+    html_to_xhtml,
+    xhtml_document,
+    xhtml_dump,
+    xhtml_parse,
+    xhtml_to_html,
+)
 from ..normaliser import Normaliser, Selector
 
 
