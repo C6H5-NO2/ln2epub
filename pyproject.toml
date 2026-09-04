@@ -1,14 +1,22 @@
 [build-system]
 build-backend = "uv_build"
-requires = [ "uv_build >= 0.12, < 0.13" ]
+requires = [ "uv_build~=0.12" ]
+
+[dependency-groups]
+test = [
+  "pytest~=9.1",
+]
+types = [
+  "types-lxml",
+]
 
 [project]
 classifiers = [
   "Development Status :: 4 - Beta",
 ]
 dependencies = [
-  "cssselect",
-  "lxml >= 6.0, < 7.0",
+  "cssselect~=1.5",
+  "lxml~=6.0",
 ]
 description = "Create EPUB from HTML"
 dynamic = [ "version" ]
@@ -16,12 +24,7 @@ license = "MIT"
 license-files = [ "LICENSE" ]
 name = "ln2epub"
 readme = "README.md"
-requires-python = ">= 3.14"
-
-[project.optional-dependencies]
-dev = [
-  "types-lxml",
-]
+requires-python = ">=3.14"
 
 [project.urls]
 repository = "https://github.com/C6H5-NO2/ln2epub.git"
@@ -38,6 +41,12 @@ missing-attribute = "info"
 no-matching-overload = "info"
 redefinition = "ignore"
 unsupported-operation = "info"
+
+[tool.pytest]
+addopts = [ "--import-mode=importlib" ]
+pythonpath = [ "src" ]
+strict = true
+testpaths = [ "tests" ]
 
 [tool.ruff]
 line-length = 320
