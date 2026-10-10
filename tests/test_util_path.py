@@ -8,7 +8,7 @@ from ln2epub.util.path import is_valid_filename
     [
         ('file', True),
         ('', False),
-        ('f' * 128, False),
+        pytest.param('f' * 128, False, id='f * 128'),
         ('file.', False),
         ('file.ext', True),
         ('../file', False),

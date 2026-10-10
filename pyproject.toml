@@ -1,6 +1,6 @@
 [build-system]
 build-backend = "uv_build"
-requires = [ "uv_build~=0.12" ]
+requires = [ "uv_build>=0.12,<0.13" ]
 
 [dependency-groups]
 test = [
@@ -15,7 +15,7 @@ classifiers = [
   "Development Status :: 4 - Beta",
 ]
 dependencies = [
-  "cssselect~=1.5",
+  "cssselect~=1.4",
   "lxml~=6.0",
 ]
 description = "Create EPUB from HTML"
