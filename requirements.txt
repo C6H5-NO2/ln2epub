@@ -1,2 +1,2 @@
 cssselect~=1.4
-lxml~=6.0
+lxml~=6.1

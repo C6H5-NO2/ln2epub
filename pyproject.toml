@@ -1,6 +1,6 @@
 [build-system]
-build-backend = "uv_build"
-requires = [ "uv_build>=0.12,<0.13" ]
+build-backend = "hatchling.build"
+requires = [ "hatchling" ]
 
 [dependency-groups]
 test = [
@@ -16,7 +16,7 @@ classifiers = [
 ]
 dependencies = [
   "cssselect~=1.4",
-  "lxml~=6.0",
+  "lxml~=6.1",
 ]
 description = "Create EPUB from HTML"
 dynamic = [ "version" ]
@@ -28,6 +28,10 @@ requires-python = ">=3.14"
 
 [project.urls]
 repository = "https://github.com/C6H5-NO2/ln2epub.git"
+
+[tool.hatch.version]
+path = "src/ln2epub/version.py"
+pattern = "VERSION: Final\\[LiteralString\\] = '(?P<version>[^']+)'"
 
 [tool.pyrefly]
 preset = "strict"
