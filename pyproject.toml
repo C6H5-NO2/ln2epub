@@ -7,7 +7,7 @@ test = [
   "pytest~=9.1",
 ]
 types = [
-  "types-lxml",
+  "types-lxml==2026.2.16",
 ]
 
 [project]
@@ -66,3 +66,7 @@ ignore = [
   "SIM103",
   "SIM208",
 ]
+
+[[tool.uv.dependency-metadata]]
+name = "types-lxml"
+requires-dist = [  ]
