@@ -3,11 +3,14 @@ build-backend = "hatchling.build"
 requires = [ "hatchling" ]
 
 [dependency-groups]
+dev = [
+  "types-lxml==2026.2.16",
+]
 test = [
   "pytest~=9.1",
 ]
-types = [
-  "types-lxml==2026.2.16",
+tool = [
+  "pillow",
 ]
 
 [project]
@@ -24,7 +27,7 @@ license = "MIT"
 license-files = [ "LICENSE" ]
 name = "ln2epub"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.14.11"
 
 [project.urls]
 repository = "https://github.com/C6H5-NO2/ln2epub.git"

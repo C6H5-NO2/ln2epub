@@ -87,7 +87,8 @@ class Archiver:
                 info = ZipInfo(filename=path, date_time=(1980, 1, 1, 0, 0, 0))
                 info.compress_type = ZIP_STORED if path == _MIMETYPE else ZIP_DEFLATED
                 info.create_system = 3  # Unix
-                info.external_attr = 0o100644 << 16
+                info.flag_bits |= 1 << 11  # UTF8
+                info.external_attr = 0o100644 << 16  # -rw-r--r--
                 info.file_size = src.stat().st_size
                 with src.open('rb') as fsrc, dst.open(info, 'w') as fdst:
                     copyfileobj(fsrc, fdst)
