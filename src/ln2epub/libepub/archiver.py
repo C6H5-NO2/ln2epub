@@ -20,10 +20,11 @@ _IGNORED_FILE: Final[AbstractSet[str]] = {
     '._DS_Store',
     'Thumbs.db',
     'ehthumbs.db',
+    'desktop.ini',
 }
 
 
-def _raise_error(e: OSError, /) -> None:
+def __raise_error(e: OSError, /) -> None:
     raise e
 
 
@@ -56,15 +57,16 @@ class Archiver:
         root_directory: Path = Path(root_directory)
         if not root_directory.is_dir(follow_symlinks=False):
             raise NotADirectoryError(root_directory)
+        root_directory: Path = root_directory.resolve(strict=True)
 
         output_path = root_directory.with_name(root_directory.name + '.epub')
         if self.overwrite:
             _shallow_unlink(output_path)
-        if output_path.exists():
+        if output_path.exists(follow_symlinks=False):
             raise FileExistsError(output_path)
 
         paths: list[str] = []
-        for root, dirs, files in root_directory.walk(on_error=_raise_error):
+        for root, dirs, files in root_directory.walk(on_error=__raise_error):
             dirs[:] = [d for d in dirs if d not in _IGNORED_DIR]
             for file in files:
                 if file in _IGNORED_FILE:
@@ -72,14 +74,13 @@ class Archiver:
                 path = Path(root).joinpath(file)
                 if not path.is_file(follow_symlinks=False):
                     continue
-                path = path.relative_to(root_directory).as_posix()
+                path = path.resolve(strict=True).relative_to(root_directory).as_posix()
                 paths.append(path)
-        # paths.sort()
-
+        paths.sort(key=lambda p: p.encode('utf-8'))
         if _MIMETYPE in paths:
             paths.remove(_MIMETYPE)
             paths.insert(0, _MIMETYPE)
-        _LOGGER.debug(paths)
+        _LOGGER.debug('collected %s', paths)
 
         with ZipFile(output_path, 'w') as dst:
             for path in paths:
@@ -93,7 +94,7 @@ class Archiver:
                 with src.open('rb') as fsrc, dst.open(info, 'w') as fdst:
                     copyfileobj(fsrc, fdst)
 
-        return output_path.as_posix()
+        return output_path.resolve(strict=True).as_posix()
 
 
 if __name__ == '__main__':
