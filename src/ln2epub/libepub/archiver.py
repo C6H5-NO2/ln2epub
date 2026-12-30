@@ -24,7 +24,7 @@ _IGNORED_FILE: Final[AbstractSet[str]] = {
 }
 
 
-def __raise_error(e: OSError, /) -> None:
+def _raise_error(e: OSError, /) -> None:
     raise e
 
 
@@ -66,7 +66,7 @@ class Archiver:
             raise FileExistsError(output_path)
 
         paths: list[str] = []
-        for root, dirs, files in root_directory.walk(on_error=__raise_error):
+        for root, dirs, files in root_directory.walk(on_error=_raise_error):
             dirs[:] = [d for d in dirs if d not in _IGNORED_DIR]
             for file in files:
                 if file in _IGNORED_FILE:
